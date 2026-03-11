@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Arara Gourmet | Geladinhos & Brownies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* FUNDO */
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(
+rgba(255,255,255,0.40),
+rgba(255,255,255,0.40)
+),
+url("fundo.jpeg");
+
+background-size:cover;
+background-position:center;
+color:#1e3f66;
+
+}
+
+/* HEADER */
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(255,255,255,0.80);
+border-bottom:1px solid rgba(0,0,0,0.05);
+
+}
+
+.logo h1{
+
+font-family:'Playfair Display',serif;
+font-size:26px;
+color:#2f7ed8;
+
+}
+
+.logo span{
+
+font-size:13px;
+letter-spacing:1px;
+text-transform:uppercase;
+color:#f48fb1;
+
+}
+
+/* MENU */
+
+nav a{
+
+margin-left:22px;
+text-decoration:none;
+color:#2f7ed8;
+font-weight:500;
+position:relative;
+
+}
+
+nav a::after{
+
+content:"";
+position:absolute;
+left:0;
+bottom:-4px;
+width:0%;
+height:2px;
+background:#f48fb1;
+transition:0.3s;
+
+}
+
+nav a:hover::after{
+
+width:100%;
+
+}
+
+/* HERO */
+
+.hero{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:60px 8%;
+gap:40px;
+flex-wrap:wrap;
+background:rgba(255,255,255,0.75);
+border-radius:20px;
+margin:40px 8%;
+
+}
+
+.hero-text{
+
+max-width:520px;
+
+}
+
+.hero-title{
+
+font-family:'Playfair Display', serif;
+font-size:48px;
+font-weight:600;
+color:#2f7ed8;
+margin-bottom:10px;
+line-height:1.2;
+letter-spacing:1px;
+
+}
+
+.hero-subtitle {
+
+margin-top:26px;
+font-size:17px;
+color:#f48fb1;
+line-height:1.7;
+letter-spacing:0.6px;
+font-weight:500;
+
+}
+
+.hero-subtitle span{
+
+display:block;
+margin-top:8px;
+margin-left:35px;
+color:#f48fb1;
+font-style:italic;
+font-size:16px;
+
+}
+
+/* BOTÃO */
+
+.btn-whatsapp{
+
+display:inline-block;
+margin-top:30px;
+background:#25d366;
+color:#fff;
+padding:12px 28px;
+border-radius:30px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s ease;
+animation: pulsar 2s infinite;
+}
+
+.btn-whatsapp:hover{
+
+background:#1ebe5b;
+
+}
+
+/* FOTO */
+
+.hero-image img{
+
+width:340px;
+height:340px;
+object-fit:cover;
+border-radius:50%;
+border:6px solid #8ec5ff;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+
+}
+
+/* CARDS */
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+padding:60px 8%;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.80);
+border-radius:20px;
+padding:30px;
+text-decoration:none;
+color:#333;
+transition:transform 0.3s, box-shadow 0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+.card h3{
+
+font-family:'Playfair Display',serif;
+font-size:20px;
+margin-bottom:10px;
+color:#2f7ed8;
+
+}
+
+.card p{
+
+font-size:14.5px;
+color:#555;
+line-height:1.5;
+
+}
+
+/* FOOTER */
+
+footer {
+
+text-align:center;
+padding:20px;
+background:rgba(255,255,255,0.80);
+color:#888;
+font-size:13px;
+margin-top:40px;
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+.hero-text h2{
+font-size:32px;
+}
+
+nav{
+display:none;
+}
+
+.hero{
+justify-content:center;
+text-align:center;
+margin:20px;
+}
+
+.hero-image img{
+width:260px;
+height:260px;
+}
+
+}
+
+/* MENU PRODUTOS */
+
+.services-tags{
+
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+
+}
+
+.services-tags span{
+
+background:rgba(255,255,255,0.6);
+padding:8px 18px;
+border-radius:20px;
+font-size:14px;
+color:#555;
+font-weight:500;
+box-shadow:0 2px 6px rgba(0,0,0,0.05);
+
+}
+
+.servico{
+
+display:none;
+background:rgba(255,255,255,0.90);
+padding:25px;
+border-radius:15px;
+max-width:700px;
+margin:0 auto;
+text-align:center;
+
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+.services-tags a {
+
+text-decoration:none;
+color:#2f7ed8;
+margin:0 10px;
+cursor:pointer;
+font-weight:500;
+transition:0.3s;
+
+}
+
+.services-tags a:hover{
+
+color:#f48fb1;
+transform:scale(1.12);
+
+}
+
+@keyframes pulsar{
+
+0%{
+transform:scale(1);
+box-shadow:0 0 0 0 rgba(37,211,102,0.7);
+}
+
+70%{
+transform:scale(1.05);
+box-shadow:0 0 0 12px rgba(37,211,102,0);
+}
+
+100%{
+transform:scale(1);
+box-shadow:0 0 0 0 rgba(37,211,102,0);
+}
+
+}  
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>Arara Gourmet</h1>
+<span>Geladinhos & Brownies</span>
+
+</div>
+
+<div class="services-tags">
+
+<a href="javascript:void(0)" onclick="mostrarServico('geladinhos')">Geladinhos</a>
+
+<a href="javascript:void(0)" onclick="mostrarServico('brownies')">Brownies</a>
+
+<a href="javascript:void(0)" onclick="mostrarServico('sabores')">Sabores</a>
+
+<a href="javascript:void(0)" onclick="mostrarServico('caixas')">Caixas</a>
+
+<a href="javascript:void(0)" onclick="mostrarServico('encomendas')">Encomendas</a>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1 class="hero-title">
+Doces momentos, boas memórias💕
+</h1>
+
+<p class="hero-subtitle">
+
+Geladinhos Gourmet feitos com carinho
+
+<span>e Brownies que derretem na boca.</span>
+
+</p>
+
+<a href="https://wa.me/5519994137879" class="btn-whatsapp" target="_blank">
+
+Fazer Pedido no WhatsApp
+
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="Logoarara.png" alt="Arara Gourmet">
+
+</div>
+
+</section>
+
+<section class="cards" id="servicos">
+
+<div class="servicos-detalhes">
+
+<div id="geladinhos" class="servico">
+
+<h3>Geladinhos Gourmet</h3>
+
+<p>Geladinhos cremosos preparados com ingredientes de qualidade, sabores marcantes e muito recheio.</p>
+
+</div>
+
+<div id="brownies" class="servico">
+
+<h3>Brownies Artesanais</h3>
+
+<p>Deliciosos brownies no pote com recheio de ninho.</p>
+
+</div>
+
+<div id="sabores" class="servico">
+
+<h3>Sabores</h3>
+
+<p>Maracujá com Chocolate, Sensação, Oreo, Ninho com chocolate, Prestígio, Paçoca.</p>
+
+</div>
+
+<div id="caixas" class="servico">
+
+<h3>Caixas</h3>
+
+<p>Monte seu pedido com vários geladinhos e brownies de pote para saborear em família.</p>
+
+</div>
+
+<div id="encomendas" class="servico">
+
+<h3>Encomendas</h3>
+
+<p>Faça sua encomenda pelo WhatsApp e receba geladinhos e brownies artesanais feitos com carinho.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 • Arara Gourmet
+
+</footer>
+
+<script>
+
+function mostrarServico(servico){
+
+const servicos = document.querySelectorAll('.servico');
+
+servicos.forEach(s => s.style.display='none');
+
+const ativo = document.getElementById(servico);
+
+if(ativo){
+ativo.style.display='block';
+}
+
+const areaServicos = document.getElementById("servicos");
+
+areaServicos.scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
